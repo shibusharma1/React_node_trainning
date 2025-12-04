@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ne">
+
+<head>
+    <meta charset="utf-8" />
+    <title>फोनिज मोरङ</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta content="" name="keywords" />
+    <meta content="" name="description" />
+    <link rel="icon" href="./uploads/site-logo/68982e162bef5_transparent-Photoroom.jpg" type="image/png" />
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:slnt,wght@-10..0,100..900&family=Noto+Sans+Devanagari:wght@100..900&display=swap"
+        rel="stylesheet" />
+
+    <!-- Icon Fonts -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <!-- Tailwind (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            font-family: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                sans-serif;
+            background-color: #f1faf5;
+        }
+
+        /* Loader spinner */
+        .loader {
+            border-top-color: #008037;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Horizontal scroll animation for past presidents */
+        @keyframes scroll-left {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .scroll-track {
+            display: flex;
+            width: max-content;
+            animation: scroll-left 30s linear infinite;
+        }
+
+        .scroll-track:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+
+<body class="text-slate-900">
+
+    <!-- Spinner -->
+    <div id="spinner"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-white transition-opacity duration-300">
+        <div class="loader h-12 w-12 rounded-full border-4 border-gray-200 border-t-[#008037]"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-40 bg-white shadow-sm border-b border-black/10">
+        <nav class="max-w-7xl mx-auto flex items-center justify-between px-4 lg:px-10 py-2">
+            <!-- Brand -->
+            <a href="index.php" class="flex items-center gap-3 min-w-0">
+                <img src="./uploads/site-logo/68982e162bef5_transparent-Photoroom.jpg" alt="Logo"
+                    class="h-12 w-auto md:h-14" />
+                <h4 class="text-[#008037] text-2xl md:text-[28px] font-semibold leading-tight">
+                    <span class="block xs:inline">फोनिज</span>
+                    <span class="block xs:inline">मोरङ</span>
+                </h4>
+            </a>
+
+            <!-- Mobile toggle -->
+            <button id="navToggle"
+                class="lg:hidden ml-3 inline-flex items-center justify-center rounded-md border border-gray-300 px-2.5 py-1.5 text-gray-700 hover:bg-gray-100 focus:outline-none">
+                <span class="sr-only">Toggle navigation</span>
+                <i class="fa fa-bars text-lg"></i>
+            </button>
+
+            <!-- Nav links -->
+            <div id="navMenu"
+                class="hidden w-full lg:flex lg:w-auto lg:items-center lg:justify-center lg:gap-8 lg:ml-6">
+                <ul
+                    class="flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-6 mt-3 lg:mt-0 text-[15px] font-medium">
+                    <li>
+                        <a href="./index.php"
+                            class="block px-2 py-1 text-slate-800 hover:text-[#008037] transition-colors">गृहपृष्ठ</a>
+                    </li>
+
+                    <!-- Dropdown -->
+                    <li class="relative" id="aboutDropdownWrapper">
+                        <button id="aboutDropdownBtn"
+                            class="flex items-center gap-1 px-2 py-1 text-slate-800 hover:text-[#008037] transition-colors">
+                            हाम्रो बारेमा
+                            <i class="fa fa-chevron-down text-xs mt-0.5"></i>
+                        </button>
+                        <ul id="aboutDropdownMenu"
+                            class="hidden absolute left-0 mt-2 w-56 bg-white shadow-lg rounded-lg border border-gray-100 py-2 z-20">
+                            <li>
+                                <a href="./about.php"
+                                    class="block px-4 py-2 text-sm text-slate-700 hover:bg-gray-100">परिचय</a>
+                            </li>
+                            <li>
+                                <a href="./bodPradesh.php"
+                                    class="block px-4 py-2 text-sm text-slate-700 hover:bg-gray-100">जिल्लाबाट प्रदेश
+                                    समितिमा</a>
+                            </li>
+                            <li>
+                                <a href="./bodKendra.php"
+                                    class="block px-4 py-2 text-sm text-slate-700 hover:bg-gray-100">जिल्लाबाट
+                                    केन्द्रमा</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="bod.php"
+                            class="block px-2 py-1 text-slate-800 hover:text-[#008037] transition-colors">जिल्ला कार्य
+                            समिति</a>
+                    </li>
+                    <li>
+                        <a href="./gallery.php"
+                            class="block px-2 py-1 text-slate-800 hover:text-[#008037] transition-colors">ग्यालरी</a>
+                    </li>
+                    <li>
+                        <a href="./news.php"
+                            class="block px-2 py-1 text-slate-800 hover:text-[#008037] transition-colors">समाचार</a>
+                    </li>
+                    <li>
+                        <a href="./contact.php"
+                            class="block px-2 py-1 text-slate-800 hover:text-[#008037] transition-colors">सम्पर्क</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Contact info (hidden below xl like original) -->
+            <div
+                class="hidden xl:flex flex-shrink-0 pl-4 ml-6 border-l-2 border-[#015fc9] items-center h-full text-[14px]">
+                <div class="flex flex-col gap-1">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-envelope text-[#008037] text-sm"></i>
+                        <a href="mailto:fonijmorang@gmail.com"
+                            class="text-slate-600 hover:text-[#008037]">fonijmorang@gmail.com</a>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-phone-alt text-[#008037] text-sm"></i>
+                        <div class="flex gap-2">
+                            <a href="tel:9810478626" class="text-slate-600 hover:text-[#008037]">9810478626&nbsp;|</a>
+                            <a href="tel:9842262043" class="text-slate-600 hover:text-[#008037]">9842262043</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb Header -->
+    <section class="w-full bg-[#008037] h-[170px] flex items-center">
+        <div class="max-w-4xl mx-auto text-center px-4">
+            <h1 class="text-white text-2xl md:text-4xl font-semibold mb-4">
+                जिल्ला कार्य समिति
+            </h1>
+            <ol class="flex justify-center space-x-2 text-sm md:text-base">
+                <li>
+                    <a href="index.php" class="text-white hover:underline">गृहपृष्ठ</a>
+                </li>
+                <li class="text-white">/</li>
+                <li class="text-[#ffd65a]">जिल्ला कार्य समिति</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Committee Grid -->
+    <section class="w-full bg-white">
+        <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-10 md:py-14">
+            <div class="grid gap-5 md:gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
+                <!-- Card 1 -->
+                <div
+                    class="bg-gray-50 text-center rounded-xl p-6 shadow-sm h-full flex flex-col justify-between transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div>
+                        <div class="mb-3">
+                            <img src="./uploads/teams/686270dea13b8_Anil Shrestha.jpg" alt="Profile Image"
+                                class="w-36 h-36 mx-auto rounded-full border-2 border-gray-200 object-cover" />
+                        </div>
+                        <h5 class="text-slate-900 text-lg font-semibold mb-1">अनिल श्रेष्ठ</h5>
+                        <p class="text-slate-500 text-xs mb-3">अध्यक्ष</p>
+                    </div>
+                    <div class="flex justify-center">
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#1877f2] text-[#1877f2] text-sm mx-1 hover:bg-[#1877f2] hover:text-white transition"
+                            href="https://www.facebook.com" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#e1306c] text-[#e1306c] text-sm mx-1 hover:bg-[#e1306c] hover:text-white transition"
+                            href="https://www.instagram.com" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#0a66c2] text-[#0a66c2] text-sm mx-1 hover:bg-[#0a66c2] hover:text-white transition"
+                            href="https://www.linkedin.com" target="_blank">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="bg-gray-50 text-center rounded-xl p-6 shadow-sm h-full flex flex-col justify-between transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div>
+                        <div class="mb-3">
+                            <img src="./uploads/teams/6862711b5c4b6_Bijaya Khambu.jpg" alt="Profile Image"
+                                class="w-36 h-36 mx-auto rounded-full border-2 border-gray-200 object-cover" />
+                        </div>
+                        <h5 class="text-slate-900 text-lg font-semibold mb-1">बिजय खम्बु</h5>
+                        <p class="text-slate-500 text-xs mb-3">उपाध्यक्ष</p>
+                    </div>
+                    <div class="flex justify-center">
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#1877f2] text-[#1877f2] text-sm mx-1 hover:bg-[#1877f2] hover:text-white transition"
+                            href="https://www.facebook.com" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#e1306c] text-[#e1306c] text-sm mx-1 hover:bg-[#e1306c] hover:text-white transition"
+                            href="https://www.instagram.com" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#0a66c2] text-[#0a66c2] text-sm mx-1 hover:bg-[#0a66c2] hover:text-white transition"
+                            href="https://www.linkedin.com" target="_blank">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="bg-gray-50 text-center rounded-xl p-6 shadow-sm h-full flex flex-col justify-between transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div>
+                        <div class="mb-3">
+                            <img src="./uploads/teams/68626fda76349_विधानन्द चौधरी.jpg" alt="Profile Image"
+                                class="w-36 h-36 mx-auto rounded-full border-2 border-gray-200 object-cover" />
+                        </div>
+                        <h5 class="text-slate-900 text-lg font-semibold mb-1">विधानन्द चौधरी</h5>
+                        <p class="text-slate-500 text-xs mb-3">सचिव</p>
+                    </div>
+                    <div class="flex justify-center">
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#1877f2] text-[#1877f2] text-sm mx-1 hover:bg-[#1877f2] hover:text-white transition"
+                            href="https://www.facebook.com" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#e1306c] text-[#e1306c] text-sm mx-1 hover:bg-[#e1306c] hover:text-white transition"
+                            href="https://www.instagram.com" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#0a66c2] text-[#0a66c2] text-sm mx-1 hover:bg-[#0a66c2] hover:text-white transition"
+                            href="https://www.linkedin.com" target="_blank">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div
+                    class="bg-gray-50 text-center rounded-xl p-6 shadow-sm h-full flex flex-col justify-between transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div>
+                        <div class="mb-3">
+                            <img src="./uploads/teams/68627459b1b47_संगीता राई.jpg" alt="Profile Image"
+                                class="w-36 h-36 mx-auto rounded-full border-2 border-gray-200 object-cover" />
+                        </div>
+                        <h5 class="text-slate-900 text-lg font-semibold mb-1">संगीता राई</h5>
+                        <p class="text-slate-500 text-xs mb-3">सह सचिव</p>
+                    </div>
+                    <div class="flex justify-center">
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#1877f2] text-[#1877f2] text-sm mx-1 hover:bg-[#1877f2] hover:text-white transition"
+                            href="https://www.facebook.com" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#e1306c] text-[#e1306c] text-sm mx-1 hover:bg-[#e1306c] hover:text-white transition"
+                            href="https://www.instagram.com" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#0a66c2] text-[#0a66c2] text-sm mx-1 hover:bg-[#0a66c2] hover:text-white transition"
+                            href="https://www.linkedin.com" target="_blank">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div
+                    class="bg-gray-50 text-center rounded-xl p-6 shadow-sm h-full flex flex-col justify-between transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div>
+                        <div class="mb-3">
+                            <img src="./uploads/teams/68626ff0a1766_राजेश राजवंशी.jpg" alt="Profile Image"
+                                class="w-36 h-36 mx-auto rounded-full border-2 border-gray-200 object-cover" />
+                        </div>
+                        <h5 class="text-slate-900 text-lg font-semibold mb-1">राजेश राजवंशी</h5>
+                        <p class="text-slate-500 text-xs mb-3">सह सचिव</p>
+                    </div>
+                    <div class="flex justify-center">
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#1877f2] text-[#1877f2] text-sm mx-1 hover:bg-[#1877f2] hover:text-white transition"
+                            href="https://www.facebook.com" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#e1306c] text-[#e1306c] text-sm mx-1 hover:bg-[#e1306c] hover:text-white transition"
+                            href="https://www.instagram.com" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#0a66c2] text-[#0a66c2] text-sm mx-1 hover:bg-[#0a66c2] hover:text-white transition"
+                            href="https://www.linkedin.com" target="_blank">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div
+                    class="bg-gray-50 text-center rounded-xl p-6 shadow-sm h-full flex flex-col justify-between transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div>
+                        <div class="mb-3">
+                            <img src="./uploads/teams/68626f6590abb_Suranjan_limbu.jpg" alt="Profile Image"
+                                class="w-36 h-36 mx-auto rounded-full border-2 border-gray-200 object-cover" />
+                        </div>
+                        <h5 class="text-slate-900 text-lg font-semibold mb-1">सुरन्जन लिम्बु (भरत)</h5>
+                        <p class="text-slate-500 text-xs mb-3">कोषाध्यक्ष</p>
+                    </div>
+                    <div class="flex justify-center">
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#1877f2] text-[#1877f2] text-sm mx-1 hover:bg-[#1877f2] hover:text-white transition"
+                            href="https://www.facebook.com" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#e1306c] text-[#e1306c] text-sm mx-1 hover:bg-[#e1306c] hover:text-white transition"
+                            href="https://www.instagram.com" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#0a66c2] text-[#0a66c2] text-sm mx-1 hover:bg-[#0a66c2] hover:text-white transition"
+                            href="https://www.linkedin.com" target="_blank">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div
+                    class="bg-gray-50 text-center rounded-xl p-6 shadow-sm h-full flex flex-col justify-between transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div>
+                        <div class="mb-3">
+                            <img src="./uploads/teams/6862714a3ea7c_Usha Sardar.jpg" alt="Profile Image"
+                                class="w-36 h-36 mx-auto rounded-full border-2 border-gray-200 object-cover" />
+                        </div>
+                        <h5 class="text-slate-900 text-lg font-semibold mb-1">उषा सरदार</h5>
+                        <p class="text-slate-500 text-xs mb-3">सदस्य</p>
+                    </div>
+                    <div class="flex justify-center">
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#1877f2] text-[#1877f2] text-sm mx-1 hover:bg-[#1877f2] hover:text-white transition"
+                            href="https://www.facebook.com" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#e1306c] text-[#e1306c] text-sm mx-1 hover:bg-[#e1306c] hover:text-white transition"
+                            href="https://www.instagram.com" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#0a66c2] text-[#0a66c2] text-sm mx-1 hover:bg-[#0a66c2] hover:text-white transition"
+                            href="https://www.linkedin.com" target="_blank">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div
+                    class="bg-gray-50 text-center rounded-xl p-6 shadow-sm h-full flex flex-col justify-between transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div>
+                        <div class="mb-3">
+                            <img src="./uploads/teams/6862705f90711_देवराज तामाङ.jpg" alt="Profile Image"
+                                class="w-36 h-36 mx-auto rounded-full border-2 border-gray-200 object-cover" />
+                        </div>
+                        <h5 class="text-slate-900 text-lg font-semibold mb-1">देवराज तामाङ</h5>
+                        <p class="text-slate-500 text-xs mb-3">सदस्य</p>
+                    </div>
+                    <div class="flex justify-center">
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#1877f2] text-[#1877f2] text-sm mx-1 hover:bg-[#1877f2] hover:text-white transition"
+                            href="https://www.facebook.com" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#e1306c] text-[#e1306c] text-sm mx-1 hover:bg-[#e1306c] hover:text-white transition"
+                            href="https://www.instagram.com" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#0a66c2] text-[#0a66c2] text-sm mx-1 hover:bg-[#0a66c2] hover:text-white transition"
+                            href="https://www.linkedin.com" target="_blank">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 9 -->
+                <div
+                    class="bg-gray-50 text-center rounded-xl p-6 shadow-sm h-full flex flex-col justify-between transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div>
+                        <div class="mb-3">
+                            <img src="./uploads/teams/686270cd699bf_तृष्णा कुलुङ राई.jpeg" alt="Profile Image"
+                                class="w-36 h-36 mx-auto rounded-full border-2 border-gray-200 object-cover" />
+                        </div>
+                        <h5 class="text-slate-900 text-lg font-semibold mb-1">तृष्णा कुलुङ राई</h5>
+                        <p class="text-slate-500 text-xs mb-3">सदस्य</p>
+                    </div>
+                    <div class="flex justify-center">
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#1877f2] text-[#1877f2] text-sm mx-1 hover:bg-[#1877f2] hover:text-white transition"
+                            href="https://www.facebook.com" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#e1306c] text-[#e1306c] text-sm mx-1 hover:bg-[#e1306c] hover:text-white transition"
+                            href="https://www.instagram.com" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#0a66c2] text-[#0a66c2] text-sm mx-1 hover:bg-[#0a66c2] hover:text-white transition"
+                            href="https://www.linkedin.com" target="_blank">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 10 -->
+                <div
+                    class="bg-gray-50 text-center rounded-xl p-6 shadow-sm h-full flex flex-col justify-between transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div>
+                        <div class="mb-3">
+                            <img src="./uploads/teams/68627048645c4_संजय राजवंशी.jpg" alt="Profile Image"
+                                class="w-36 h-36 mx-auto rounded-full border-2 border-gray-200 object-cover" />
+                        </div>
+                        <h5 class="text-slate-900 text-lg font-semibold mb-1">संजय राजवंशी</h5>
+                        <p class="text-slate-500 text-xs mb-3">सदस्य</p>
+                    </div>
+                    <div class="flex justify-center">
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#1877f2] text-[#1877f2] text-sm mx-1 hover:bg-[#1877f2] hover:text-white transition"
+                            href="https://www.facebook.com" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#e1306c] text-[#e1306c] text-sm mx-1 hover:bg-[#e1306c] hover:text-white transition"
+                            href="https://www.instagram.com" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a class="w-9 h-9 flex items-center justify-center rounded-full border border-[#0a66c2] text-[#0a66c2] text-sm mx-1 hover:bg-[#0a66c2] hover:text-white transition"
+                            href="https://www.linkedin.com" target="_blank">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Past Presidents Horizontal Scroll -->
+    <section class="w-full bg-gray-100 py-6 md:py-8 overflow-x-hidden">
+        <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+            <h4 class="text-center mb-6 font-bold text-2xl text-[#008037]">पूर्व अध्यक्षहरू</h4>
+            <div class="relative overflow-hidden">
+                <div class="scroll-track items-center gap-4">
+
+                    <!-- Repeatable cards -->
+                    <div
+                        class="bg-white rounded-2xl shadow-xl w-[260px] flex-shrink-0 cursor-pointer transform transition hover:scale-110 hover:-translate-y-2 hover:shadow-2xl">
+                        <img src="./uploads/teams/686b801cec25e_68662cc4ae738_Nagendra_Rai_Past.jpg"
+                            alt="Nagendra Rai" class="h-[260px] w-full object-cover rounded-t-2xl" />
+                        <div class="px-4 py-3 text-center">
+                            <h5 class="text-slate-900 font-semibold mb-1">नगेन्द्र राई</h5>
+                            <p class="text-slate-500 text-xs mb-0">संस्थापक अध्यक्ष</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-2xl shadow-xl w-[260px] flex-shrink-0 cursor-pointer transform transition hover:scale-110 hover:-translate-y-2 hover:shadow-2xl">
+                        <img src="./uploads/teams/686b808ec8078_6864899961846_Arjun_Jameneli_Rai.jpg"
+                            alt="Arjun Jameneli Rai" class="h-[260px] w-full object-cover rounded-t-2xl" />
+                        <div class="px-4 py-3 text-center">
+                            <h5 class="text-slate-900 font-semibold mb-1">अर्जुन जम्नेली राई</h5>
+                            <p class="text-slate-500 text-xs mb-0">पूर्व अध्यक्ष</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-2xl shadow-xl w-[260px] flex-shrink-0 cursor-pointer transform transition hover:scale-110 hover:-translate-y-2 hover:shadow-2xl">
+                        <img src="./uploads/teams/686b80e76814f_686489d8d937c_Bhakteshwar_Limbu.jpg"
+                            alt="Bhakteshwar Limbu" class="h-[260px] w-full object-cover rounded-t-2xl" />
+                        <div class="px-4 py-3 text-center">
+                            <h5 class="text-slate-900 font-semibold mb-1">भक्तेश्वर लिम्बु</h5>
+                            <p class="text-slate-500 text-xs mb-0">पूर्व अध्यक्ष</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-2xl shadow-xl w-[260px] flex-shrink-0 cursor-pointer transform transition hover:scale-110 hover:-translate-y-2 hover:shadow-2xl">
+                        <img src="./uploads/teams/686b811d66cc8_68648a083e150_Uttam_Rai.jpg" alt="Uttam Rai"
+                            class="h-[260px] w-full object-cover rounded-t-2xl" />
+                        <div class="px-4 py-3 text-center">
+                            <h5 class="text-slate-900 font-semibold mb-1">उत्तम बान्तवा राइ</h5>
+                            <p class="text-slate-500 text-xs mb-0">पूर्व अध्यक्ष</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-2xl shadow-xl w-[260px] flex-shrink-0 cursor-pointer transform transition hover:scale-110 hover:-translate-y-2 hover:shadow-2xl">
+                        <img src="./uploads/teams/686b81533b2e2_686648f2e64eb_Dinesh_Suuba.jpg" alt="Dinesh Subba"
+                            class="h-[260px] w-full object-cover rounded-t-2xl" />
+                        <div class="px-4 py-3 text-center">
+                            <h5 class="text-slate-900 font-semibold mb-1">दिनेश बान्तवा सुब्बा</h5>
+                            <p class="text-slate-500 text-xs mb-0">पूर्व अध्यक्ष</p>
+                        </div>
+                    </div>
+
+                    <!-- Duplicate set for continuous scroll -->
+                    <div
+                        class="bg-white rounded-2xl shadow-xl w-[260px] flex-shrink-0 cursor-pointer transform transition hover:scale-110 hover:-translate-y-2 hover:shadow-2xl">
+                        <img src="./uploads/teams/686b801cec25e_68662cc4ae738_Nagendra_Rai_Past.jpg"
+                            alt="Nagendra Rai" class="h-[260px] w-full object-cover rounded-t-2xl" />
+                        <div class="px-4 py-3 text-center">
+                            <h5 class="text-slate-900 font-semibold mb-1">नगेन्द्र राई</h5>
+                            <p class="text-slate-500 text-xs mb-0">संस्थापक अध्यक्ष</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-2xl shadow-xl w-[260px] flex-shrink-0 cursor-pointer transform transition hover:scale-110 hover:-translate-y-2 hover:shadow-2xl">
+                        <img src="./uploads/teams/686b808ec8078_6864899961846_Arjun_Jameneli_Rai.jpg"
+                            alt="Arjun Jameneli Rai" class="h-[260px] w-full object-cover rounded-t-2xl" />
+                        <div class="px-4 py-3 text-center">
+                            <h5 class="text-slate-900 font-semibold mb-1">अर्जुन जम्नेली राई</h5>
+                            <p class="text-slate-500 text-xs mb-0">पूर्व अध्यक्ष</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-2xl shadow-xl w-[260px] flex-shrink-0 cursor-pointer transform transition hover:scale-110 hover:-translate-y-2 hover:shadow-2xl">
+                        <img src="./uploads/teams/686b80e76814f_686489d8d937c_Bhakteshwar_Limbu.jpg"
+                            alt="Bhakteshwar Limbu" class="h-[260px] w-full object-cover rounded-t-2xl" />
+                        <div class="px-4 py-3 text-center">
+                            <h5 class="text-slate-900 font-semibold mb-1">भक्तेश्वर लिम्बु</h5>
+                            <p class="text-slate-500 text-xs mb-0">पूर्व अध्यक्ष</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-2xl shadow-xl w-[260px] flex-shrink-0 cursor-pointer transform transition hover:scale-110 hover:-translate-y-2 hover:shadow-2xl">
+                        <img src="./uploads/teams/686b811d66cc8_68648a083e150_Uttam_Rai.jpg" alt="Uttam Rai"
+                            class="h-[260px] w-full object-cover rounded-t-2xl" />
+                        <div class="px-4 py-3 text-center">
+                            <h5 class="text-slate-900 font-semibold mb-1">उत्तम बान्तवा राइ</h5>
+                            <p class="text-slate-500 text-xs mb-0">पूर्व अध्यक्ष</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-2xl shadow-xl w-[260px] flex-shrink-0 cursor-pointer transform transition hover:scale-110 hover:-translate-y-2 hover:shadow-2xl">
+                        <img src="./uploads/teams/686b81533b2e2_686648f2e64eb_Dinesh_Suuba.jpg" alt="Dinesh Subba"
+                            class="h-[260px] w-full object-cover rounded-t-2xl" />
+                        <div class="px-4 py-3 text-center">
+                            <h5 class="text-slate-900 font-semibold mb-1">दिनेश बान्तवा सुब्बा</h5>
+                            <p class="text-slate-500 text-xs mb-0">पूर्व अध्यक्ष</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#00351d] text-gray-200 pt-6 pb-4">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-4">
+            <div class="grid gap-6 lg:gap-8 lg:grid-cols-4">
+                <div class="lg:col-span-2">
+                    <h3 class="text-white text-2xl font-semibold mb-3">फोनिज मोरङ</h3>
+                    <p class="text-sm text-gray-300 mb-4"></p>
+                    <div class="flex items-center space-x-3">
+                        <a class="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition"
+                            target="_blank" href="https://www.facebook.com/FONIJMorang">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white text-lg mb-3">Useful Links</h4>
+                    <ul class="space-y-1 text-sm">
+                        <li>
+                            <a href="about.php" class="hover:text-white flex items-center gap-1">
+                                <i class="fas fa-angle-right"></i>About
+                            </a>
+                        </li>
+                        <li>
+                            <a href="bod.php" class="hover:text-white flex items-center gap-1">
+                                <i class="fas fa-angle-right"></i>Team
+                            </a>
+                        </li>
+                        <li>
+                            <a href="gallery.php" class="hover:text-white flex items-center gap-1">
+                                <i class="fas fa-angle-right"></i>Gallery
+                            </a>
+                        </li>
+                        <li>
+                            <a href="contact.php" class="hover:text-white flex items-center gap-1">
+                                <i class="fas fa-angle-right"></i>Contact
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white text-lg mb-3">Newsletter</h4>
+                    <p class="text-sm text-gray-300 mb-3">
+                        Stay updated on our latest projects and news about FoNIJ.
+                    </p>
+                    <div class="flex items-center">
+                        <a href="#"
+                            class="relative w-12 h-12 flex items-center justify-center rounded-full bg-white text-[#008037]">
+                            <i class="fa fa-phone-alt text-lg"></i>
+                            <span class="absolute -top-0.5 right-1 text-xs text-gray-500">
+                                <i class="fa fa-comment-dots"></i>
+                            </span>
+                        </a>
+                        <div class="flex flex-col ml-3 text-sm">
+                            <span>Call to Our Member</span>
+                            <a href="tel:9810478626" class="text-white">9810478626</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 text-sm">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 text-center md:text-left">
+                    <div>
+                        <span class="text-gray-300">
+                            <a href="#" class="text-white hover:underline">
+                                <i class="fas fa-copyright text-gray-200 mr-1"></i>फोनिज मोरङ
+                            </a>
+                            , All rights reserved.
+                        </span>
+                    </div>
+                    <div>
+                        <span class="text-gray-300">
+                            Designed and Developed by
+                            <br class="block md:hidden" />
+                            <a href="https://passionchasers.com/" target="_blank" class="text-white hover:underline">
+                                PASSION CHASERS
+                            </a>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop"
+        class="fixed bottom-5 right-5 w-12 h-12 rounded-full bg-[#008037] text-white flex items-center justify-center shadow-lg transition-opacity opacity-0 pointer-events-none">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script>
+        // Hide spinner after page load
+        window.addEventListener("load", () => {
+            const spinner = document.getElementById("spinner");
+            if (spinner) {
+                spinner.classList.add("opacity-0");
+                setTimeout(() => spinner.classList.add("hidden"), 300);
+            }
+        });
+
+        // Mobile nav toggle
+        const navToggle = document.getElementById("navToggle");
+        const navMenu = document.getElementById("navMenu");
+
+        if (navToggle && navMenu) {
+            navToggle.addEventListener("click", () => {
+                navMenu.classList.toggle("hidden");
+            });
+        }
+
+        // Dropdown for "हाम्रो बारेमा"
+        const aboutBtn = document.getElementById("aboutDropdownBtn");
+        const aboutMenu = document.getElementById("aboutDropdownMenu");
+
+        if (aboutBtn && aboutMenu) {
+            aboutBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                aboutMenu.classList.toggle("hidden");
+            });
+
+            document.addEventListener("click", (e) => {
+                if (!aboutMenu.contains(e.target) && !aboutBtn.contains(e.target)) {
+                    aboutMenu.classList.add("hidden");
+                }
+            });
+        }
+
+        // Back to top visibility + scroll
+        const backToTop = document.getElementById("backToTop");
+        window.addEventListener("scroll", () => {
+            if (!backToTop) return;
+            if (window.scrollY > 200) {
+                backToTop.classList.remove("opacity-0", "pointer-events-none");
+            } else {
+                backToTop.classList.add("opacity-0", "pointer-events-none");
+            }
+        });
+
+        if (backToTop) {
+            backToTop.addEventListener("click", () => {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+        }
+    </script>
+</body>
+
+</html>
